@@ -1,0 +1,1440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glorious Occasions and Events</title>
+
+<style>
+/* =========================
+   GENERAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --gold: #c9a45c;
+    --dark: #151515;
+    --cream: #f8f4ec;
+    --white: #ffffff;
+    --text: #333333;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+html {
+    scroll-padding-top: 85px;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px #0003;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    display: block;
+    color: white;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* =========================
+   COMMON SECTION STYLING
+========================= */
+
+section {
+    padding: 85px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #777;
+}
+
+.gold-line {
+    width: 65px;
+    height: 3px;
+    background: var(--gold);
+    margin: 15px auto;
+}
+
+/* =========================
+   HOME PAGE
+========================= */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+    linear-gradient(90deg, #000c, #0005),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600')
+    center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    line-height: 1.1;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #151515;
+    padding: 14px 28px;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   ABOUT PAGE
+========================= */
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-image {
+    min-height: 390px;
+    background:
+    url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=900')
+    center/cover;
+    border-radius: 10px;
+}
+
+.about-content h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    line-height: 1.9;
+    color: #666;
+    margin-bottom: 17px;
+}
+
+.about-content h3 {
+    color: #b28c45;
+    margin: 15px 0 8px;
+}
+
+/* =========================
+   EVENT CARDS
+========================= */
+
+.events-section {
+    background: white;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.event-card {
+    background: var(--cream);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0001;
+    transition: 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px #0002;
+}
+
+.event-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.event-info {
+    padding: 25px;
+}
+
+.event-info h3 {
+    font-size: 24px;
+    color: #a47e36;
+    margin-bottom: 12px;
+}
+
+.event-info p {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+/* =========================
+   PACKAGES
+========================= */
+
+.packages {
+    background: #f1eadc;
+}
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.package-card {
+    background: white;
+    padding: 32px 25px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #e4d7bc;
+    transition: 0.3s;
+}
+
+.package-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-7px);
+}
+
+.package-card h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.package-card h2 {
+    color: #b18a45;
+    margin-bottom: 20px;
+    font-size: 27px;
+}
+
+.package-card ul {
+    list-style: none;
+    line-height: 2.5;
+    margin-bottom: 25px;
+    color: #666;
+}
+
+/* =========================
+   CONTACT AND REGISTRATION
+========================= */
+
+.contact-section {
+    background: #171717;
+    color: white;
+}
+
+.contact-section .section-title h2 {
+    color: white;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+}
+
+.contact-info h3 {
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+.contact-info p {
+    margin-bottom: 20px;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+.contact-form {
+    background: white;
+    color: #333;
+    padding: 35px;
+    border-radius: 10px;
+}
+
+.contact-form h3 {
+    font-size: 25px;
+    margin-bottom: 25px;
+    color: #a47e36;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.contact-form .btn {
+    width: 100%;
+}
+
+#successMessage {
+    display: none;
+    background: #e5f6e8;
+    color: #17632b;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #0b0b0b;
+    text-align: center;
+    padding: 30px 15px;
+    color: white;
+}
+
+footer h3 {
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media(max-width: 900px) {
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .package-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 20px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        font-size: 15px;
+        padding: 8px 0;
+    }
+
+    .hero {
+        min-height: 530px;
+        padding: 60px 7%;
+    }
+
+    .about-container,
+    .contact-container,
+    .event-grid,
+    .package-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 29px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .contact-form {
+        padding: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header>
+
+    <div class="logo">
+        GLORIOUS
+        <span>OCCASIONS & EVENTS</span>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#weddings" onclick="closeMenu()">Weddings</a>
+        <a href="#birthdays" onclick="closeMenu()">Birthdays</a>
+        <a href="#corporate" onclick="closeMenu()">Corporate</a>
+        <a href="#special" onclick="closeMenu()">Special Events</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+
+</header>
+
+<!-- =========================
+     HOME PAGE
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Creating <span>Glorious</span>
+            Moments That Last Forever
+        </h1>
+
+        <p>
+            Welcome to Glorious Occasions and Events.
+            We transform your dreams into extraordinary
+            celebrations with creativity, elegance and perfection.
+        </p>
+
+        <a href="#weddings" class="btn">
+            EXPLORE OUR EVENTS
+        </a>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     ABOUT PAGE
+========================= -->
+
+<section id="about">
+
+    <div class="section-title">
+        <h2>ABOUT US</h2>
+        <div class="gold-line"></div>
+        <p>Discover the story behind our celebrations.</p>
+    </div>
+
+    <div class="about-container">
+
+        <div class="about-image"></div>
+
+        <div class="about-content">
+
+            <h2>We Make Every Occasion Extraordinary</h2>
+
+            <p>
+                Glorious Occasions and Events is an event
+                management brand dedicated to creating
+                beautiful, memorable and meaningful celebrations.
+            </p>
+
+            <p>
+                From dream weddings and exciting birthday parties
+                to professional corporate gatherings and cultural
+                celebrations, we bring your vision to life.
+            </p>
+
+            <h3>Our Mission</h3>
+
+            <p>
+                To deliver creative, elegant and unforgettable
+                events while ensuring quality and customer satisfaction.
+            </p>
+
+            <h3>Our Vision</h3>
+
+            <p>
+                To become a trusted event management brand
+                known for innovation, excellence and creativity.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     WEDDING PAGE
+========================= -->
+
+<section class="events-section" id="weddings">
+
+    <div class="section-title">
+        <h2>WEDDING CELEBRATIONS</h2>
+        <div class="gold-line"></div>
+        <p>Your dream wedding, beautifully designed.</p>
+    </div>
+
+    <div class="event-grid">
+
+        <div class="event-card">
+
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900"
+            alt="Wedding decoration">
+
+            <div class="event-info">
+
+                <h3>Luxury Weddings</h3>
+
+                <p>
+                    Experience elegant wedding stages,
+                    beautiful floral decorations, lighting
+                    and grand celebrations.
+                </p>
+
+                <button class="btn"
+                onclick="selectPackage('Luxury Wedding')">
+                    Choose Package
+                </button>
+
+            </div>
+        </div>
+
+        <div class="event-card">
+
+            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=900"
+            alt="Wedding ceremony">
+
+            <div class="event-info">
+
+                <h3>Traditional Weddings</h3>
+
+                <p>
+                    Celebrate your special day with
+                    traditional decorations, cultural
+                    arrangements and beautiful ceremonies.
+                </p>
+
+                <button class="btn"
+                onclick="selectPackage('Traditional Wedding')">
+                    Choose Package
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="packages">
+
+    <div class="section-title">
+        <h2>WEDDING PACKAGES</h2>
+        <div class="gold-line"></div>
+        <p>Choose a package that matches your dream celebration.</p>
+    </div>
+
+    <div class="package-grid">
+
+        <div class="package-card">
+            <h3>Silver</h3>
+            <h2>₹50,000+</h2>
+            <ul>
+                <li>Basic Stage Decoration</li>
+                <li>Floral Arrangements</li>
+                <li>Basic Lighting</li>
+                <li>Event Coordination</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Silver Wedding')">
+                Select Package
+            </button>
+        </div>
+
+        <div class="package-card">
+            <h3>Gold</h3>
+            <h2>₹1,00,000+</h2>
+            <ul>
+                <li>Premium Stage Design</li>
+                <li>Floral Decoration</li>
+                <li>Professional Lighting</li>
+                <li>Photography Coordination</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Gold Wedding')">
+                Select Package
+            </button>
+        </div>
+
+        <div class="package-card">
+            <h3>Platinum</h3>
+            <h2>₹2,00,000+</h2>
+            <ul>
+                <li>Luxury Theme Decoration</li>
+                <li>Grand Stage Setup</li>
+                <li>Premium Lighting</li>
+                <li>Complete Event Management</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Platinum Wedding')">
+                Select Package
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     BIRTHDAY PAGE
+========================= -->
+
+<section class="events-section" id="birthdays">
+
+    <div class="section-title">
+        <h2>BIRTHDAY CELEBRATIONS</h2>
+        <div class="gold-line"></div>
+        <p>Make every birthday a magical experience.</p>
+    </div>
+
+    <div class="event-grid">
+
+        <div class="event-card">
+
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900"
+            alt="Birthday party">
+
+            <div class="event-info">
+
+                <h3>Kids Birthday Parties</h3>
+
+                <p>
+                    Colourful themes, balloon decorations,
+                    creative backdrops and fun-filled celebrations.
+                </p>
+
+                <button class="btn"
+                onclick="selectPackage('Kids Birthday')">
+                    Choose Package
+                </button>
+
+            </div>
+        </div>
+
+        <div class="event-card">
+
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900"
+            alt="Birthday celebration">
+
+            <div class="event-info">
+
+                <h3>Grand Birthday Parties</h3>
+
+                <p>
+                    Celebrate milestone birthdays with
+                    elegant themes, beautiful decorations
+                    and memorable experiences.
+                </p>
+
+                <button class="btn"
+                onclick="selectPackage('Grand Birthday')">
+                    Choose Package
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="packages">
+
+    <div class="section-title">
+        <h2>BIRTHDAY PACKAGES</h2>
+        <div class="gold-line"></div>
+        <p>Perfect celebrations for every age.</p>
+    </div>
+
+    <div class="package-grid">
+
+        <div class="package-card">
+            <h3>Basic</h3>
+            <h2>₹10,000+</h2>
+            <ul>
+                <li>Simple Balloon Decoration</li>
+                <li>Birthday Backdrop</li>
+                <li>Table Decoration</li>
+                <li>Basic Setup</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Basic Birthday')">
+                Select Package
+            </button>
+        </div>
+
+        <div class="package-card">
+            <h3>Premium</h3>
+            <h2>₹20,000+</h2>
+            <ul>
+                <li>Theme Decorations</li>
+                <li>Balloon Arch</li>
+                <li>LED Name Board</li>
+                <li>Photography Coordination</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Premium Birthday')">
+                Select Package
+            </button>
+        </div>
+
+        <div class="package-card">
+            <h3>Luxury</h3>
+            <h2>₹35,000+</h2>
+            <ul>
+                <li>Luxury Theme Setup</li>
+                <li>Premium Backdrop</li>
+                <li>Special Lighting</li>
+                <li>Complete Event Styling</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Luxury Birthday')">
+                Select Package
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     CORPORATE PAGE
+========================= -->
+
+<section class="events-section" id="corporate">
+
+    <div class="section-title">
+        <h2>CORPORATE EVENTS</h2>
+        <div class="gold-line"></div>
+        <p>Professional events with a touch of excellence.</p>
+    </div>
+
+    <div class="event-grid">
+
+        <div class="event-card">
+
+            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=900"
+            alt="Corporate conference">
+
+            <div class="event-info">
+
+                <h3>Business Conferences</h3>
+
+                <p>
+                    Professional conferences, business meetings,
+                    seminars and corporate presentations.
+                </p>
+
+                <button class="btn"
+                onclick="selectPackage('Business Conference')">
+                    Choose Package
+                </button>
+
+            </div>
+        </div>
+
+        <div class="event-card">
+
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=900"
+            alt="Corporate celebration">
+
+            <div class="event-info">
+
+                <h3>Corporate Celebrations</h3>
+
+                <p>
+                    Annual days, award ceremonies, product launches
+                    and company celebrations.
+                </p>
+
+                <button class="btn"
+                onclick="selectPackage('Corporate Celebration')">
+                    Choose Package
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="packages">
+
+    <div class="section-title">
+        <h2>CORPORATE PACKAGES</h2>
+        <div class="gold-line"></div>
+        <p>Professional planning for successful events.</p>
+    </div>
+
+    <div class="package-grid">
+
+        <div class="package-card">
+            <h3>Starter</h3>
+            <h2>₹25,000+</h2>
+            <ul>
+                <li>Basic Stage Setup</li>
+                <li>Seating Arrangement</li>
+                <li>Basic Sound System</li>
+                <li>Event Coordination</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Starter Corporate')">
+                Select Package
+            </button>
+        </div>
+
+        <div class="package-card">
+            <h3>Business</h3>
+            <h2>₹50,000+</h2>
+            <ul>
+                <li>Premium Stage Setup</li>
+                <li>Professional Lighting</li>
+                <li>Audio Visual Setup</li>
+                <li>Guest Management</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Business Corporate')">
+                Select Package
+            </button>
+        </div>
+
+        <div class="package-card">
+            <h3>Executive</h3>
+            <h2>₹1,00,000+</h2>
+            <ul>
+                <li>Luxury Event Design</li>
+                <li>Complete Technical Setup</li>
+                <li>Premium Guest Experience</li>
+                <li>Full Event Management</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Executive Corporate')">
+                Select Package
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     SPECIAL EVENTS PAGE
+========================= -->
+
+<section class="events-section" id="special">
+
+    <div class="section-title">
+        <h2>SPECIAL EVENTS</h2>
+        <div class="gold-line"></div>
+        <p>Every tradition deserves a glorious celebration.</p>
+    </div>
+
+    <div class="event-grid">
+
+        <div class="event-card">
+
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900"
+            alt="Cultural celebration">
+
+            <div class="event-info">
+
+                <h3>Cultural Festivals</h3>
+
+                <p>
+                    Traditional decorations, festival arrangements,
+                    cultural performances and themed celebrations.
+                </p>
+
+                <button class="btn"
+                onclick="selectPackage('Cultural Festival')">
+                    Choose Package
+                </button>
+
+            </div>
+        </div>
+
+        <div class="event-card">
+
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900"
+            alt="Special event">
+
+            <div class="event-info">
+
+                <h3>Engagement & Anniversary</h3>
+
+                <p>
+                    Celebrate beautiful relationships with
+                    romantic themes, elegant stages and decorations.
+                </p>
+
+                <button class="btn"
+                onclick="selectPackage('Engagement and Anniversary')">
+                    Choose Package
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="packages">
+
+    <div class="section-title">
+        <h2>SPECIAL EVENT PACKAGES</h2>
+        <div class="gold-line"></div>
+        <p>Customised packages for your special occasions.</p>
+    </div>
+
+    <div class="package-grid">
+
+        <div class="package-card">
+            <h3>Classic</h3>
+            <h2>₹15,000+</h2>
+            <ul>
+                <li>Basic Decorations</li>
+                <li>Traditional Backdrop</li>
+                <li>Basic Lighting</li>
+                <li>Event Setup</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Classic Special Event')">
+                Select Package
+            </button>
+        </div>
+
+        <div class="package-card">
+            <h3>Deluxe</h3>
+            <h2>₹30,000+</h2>
+            <ul>
+                <li>Premium Decorations</li>
+                <li>Floral Arrangements</li>
+                <li>Creative Stage Design</li>
+                <li>Event Coordination</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Deluxe Special Event')">
+                Select Package
+            </button>
+        </div>
+
+        <div class="package-card">
+            <h3>Royal</h3>
+            <h2>₹60,000+</h2>
+            <ul>
+                <li>Royal Theme Decoration</li>
+                <li>Luxury Stage Design</li>
+                <li>Premium Lighting</li>
+                <li>Complete Event Management</li>
+            </ul>
+            <button class="btn"
+            onclick="selectPackage('Royal Special Event')">
+                Select Package
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     CONTACT AND REGISTRATION
+========================= -->
+
+<section class="contact-section" id="contact">
+
+    <div class="section-title">
+
+        <h2>CONTACT & REGISTER</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Let's start planning your unforgettable celebration!
+        </p>
+
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+
+            <h3>Let's Create Something Glorious!</h3>
+
+            <p>
+                Have a special occasion coming up?
+                Register your interest and let us help
+                you create a wonderful event.
+            </p>
+
+            <p>
+                📍 Location: Coimbatore, Tamil Nadu, India
+            </p>
+
+            <p>
+                📧 Email: gloriousoccasions@example.com
+            </p>
+
+            <p>
+                📞 Phone: +91 XXXXXXXXXX
+            </p>
+
+            <p>
+                ✨ Weddings | Birthdays | Corporate Events |
+                Special Celebrations
+            </p>
+
+        </div>
+
+        <form class="contact-form" id="registrationForm">
+
+            <h3>Customer Registration</h3>
+
+            <div class="form-group">
+
+                <label>Full Name *</label>
+
+                <input type="text" id="name"
+                placeholder="Enter your full name" required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Email Address *</label>
+
+                <input type="email" id="email"
+                placeholder="Enter your email" required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Phone Number *</label>
+
+                <input type="tel" id="phone"
+                placeholder="Enter 10-digit phone number"
+                pattern="[0-9]{10}" required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Select Event *</label>
+
+                <select id="eventType" required>
+
+                    <option value="">Choose an event</option>
+
+                    <option>Wedding</option>
+                    <option>Birthday</option>
+                    <option>Corporate Event</option>
+                    <option>Special Event</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Select Package</label>
+
+                <select id="packageType">
+
+                    <option value="">Choose a package</option>
+
+                    <option>Silver Wedding</option>
+                    <option>Gold Wedding</option>
+                    <option>Platinum Wedding</option>
+
+                    <option>Basic Birthday</option>
+                    <option>Premium Birthday</option>
+                    <option>Luxury Birthday</option>
+
+                    <option>Starter Corporate</option>
+                    <option>Business Corporate</option>
+                    <option>Executive Corporate</option>
+
+                    <option>Classic Special Event</option>
+                    <option>Deluxe Special Event</option>
+                    <option>Royal Special Event</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Event Date</label>
+
+                <input type="date" id="eventDate">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Additional Requirements</label>
+
+                <textarea id="message"
+                placeholder="Tell us about your event..."></textarea>
+
+            </div>
+
+            <button type="submit" class="btn">
+                REGISTER NOW
+            </button>
+
+            <div id="successMessage" role="status"></div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h3>GLORIOUS OCCASIONS AND EVENTS</h3>
+
+    <p>
+        Making Every Celebration Beautiful, Meaningful
+        and Unforgettable.
+    </p>
+
+    <p>
+        © 2026 Glorious Occasions and Events.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+function toggleMenu() {
+
+    document.getElementById("navigation")
+    .classList.toggle("active");
+
+}
+
+function closeMenu() {
+
+    document.getElementById("navigation")
+    .classList.remove("active");
+
+}
+
+/* PACKAGE SELECTION */
+
+function selectPackage(packageName) {
+
+    const packageDropdown =
+    document.getElementById("packageType");
+
+    packageDropdown.value = packageName;
+
+    document.getElementById("contact")
+    .scrollIntoView({ behavior: "smooth" });
+
+}
+
+/* EVENT TYPE AUTOMATIC SELECTION */
+
+document.getElementById("packageType")
+.addEventListener("change", function() {
+
+    const value = this.value;
+
+    const eventType =
+    document.getElementById("eventType");
+
+    if (value.includes("Wedding")) {
+        eventType.value = "Wedding";
+    }
+
+    else if (value.includes("Birthday")) {
+        eventType.value = "Birthday";
+    }
+
+    else if (value.includes("Corporate")) {
+        eventType.value = "Corporate Event";
+    }
+
+    else if (value.includes("Special Event")) {
+        eventType.value = "Special Event";
+    }
+
+});
+
+/* REGISTRATION FORM */
+
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+    document.getElementById("name").value.trim();
+
+    const email =
+    document.getElementById("email").value.trim();
+
+    const phone =
+    document.getElementById("phone").value.trim();
+
+    const eventType =
+    document.getElementById("eventType").value;
+
+    const packageType =
+    document.getElementById("packageType").value;
+
+    const eventDate =
+    document.getElementById("eventDate").value;
+
+    const message =
+    document.getElementById("message").value.trim();
+
+    if (!name || !email || !phone || !eventType) {
+
+        alert("Please fill in all required fields.");
+
+        return;
+
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+
+        alert("Please enter a valid 10-digit phone number.");
+
+        return;
+
+    }
+
+    const registration = {
+
+        id: Date.now(),
+
+        name: name,
+
+        email: email,
+
+        phone: phone,
+
+        event: eventType,
+
+        package: packageType,
+
+        date: eventDate,
+
+        message: message,
+
+        registeredAt: new Date().toLocaleString()
+
+    };
+
+    /* SAVE REGISTRATION IN BROWSER */
+
+    try {
+
+        let registrations =
+        JSON.parse(localStorage.getItem("gloriousRegistrations"))
+        || [];
+
+        registrations.push(registration);
+
+        localStorage.setItem(
+            "gloriousRegistrations",
+            JSON.stringify(registrations)
+        );
+
+        const successMessage =
+        document.getElementById("successMessage");
+
+        successMessage.style.display = "block";
+
+        successMessage.textContent =
+        "Thank you, " + name +
+        "! Your registration has been saved in this browser. " +
+        "This is a demo confirmation; our team has not received it.";
+
+        document.getElementById("registrationForm").reset();
+
+    }
+
+    catch(error) {
+
+        alert("Registration could not be saved in this browser.");
+
+    }
+
+});
+
+/* PREVENT PAST EVENT DATES */
+
+document.getElementById("eventDate").min =
+new Date().toISOString().split("T")[0];
+
+</script>
+
+</body>
+</html>
